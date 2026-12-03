@@ -1,8 +1,8 @@
-# Edition 01 · Building Reliable Data Pipelines
+# Building Reliable Data Pipelines
 
 A daily orders pipeline runs again after a failure. Will it count any orders twice? What happens when an order arrives after the daily total is published?
 
-This edition explores eight decisions behind reliable batch data pipelines, from defining a row to checking whether the numbers are right.
+This guide explores eight decisions behind reliable batch data pipelines, from defining a row to checking whether the numbers are right.
 
 ## Eight production questions
 
