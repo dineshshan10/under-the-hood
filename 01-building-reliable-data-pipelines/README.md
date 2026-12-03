@@ -1,6 +1,6 @@
 # Building Reliable Data Pipelines
 
-*Under the Hood · Series 1*
+![Under the Hood · Series 1 · Building Reliable Data Pipelines by Dinesh Shankar](./series-1-banner.svg)
 
 A successful run tells you the job finished. This series is about what makes you trust the number it produced. It covers batch ETL and ELT through eight production questions.
 
