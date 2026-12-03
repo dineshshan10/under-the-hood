@@ -2,14 +2,18 @@ Under the Hood is an ongoing exploration of the engineering behind production da
 
 # Under the Hood: Data Engineering in Production
 
-I am writing this to get clearer about the abstractions we use every day. I want to understand how they work, what they guarantee, and where those guarantees end.
+I write this series to understand the ideas behind the tools we use every day. When you know what a system guarantees and where those guarantees end, you can make better decisions about how to build and run it.
 
-Those details shape the decisions we make when we design, operate, and change data systems in production.
+## What to expect
 
-## Explore
+- Plain-language explanations of how data engineering concepts work in production.
+- Practical examples that show what changes when data arrives late, a job needs to run again, or a schema changes.
+- A look at the trade-offs behind those decisions and where each approach holds up.
 
-[**Building Reliable Data Pipelines**](./01-building-reliable-data-pipelines/README.md) · Eight questions about building and operating batch data pipelines.
+[**Explore Building Reliable Data Pipelines**](./01-building-reliable-data-pipelines/README.md)
 
 ## About me
 
-I am [Dinesh Shankar](https://www.linkedin.com/in/dishanka), a senior data engineer. My work spans data engineering, architecture, and the day-to-day decisions that come with running data systems in production.
+I am [Dinesh Shankar](https://www.linkedin.com/in/dishanka). I love talking about data engineering. Building data systems across different teams has given me plenty to stay curious about.
+
+I like learning by building things, working through what surprises me, and sharing what I learn along the way.
