@@ -1,23 +1,36 @@
 # Building Reliable Data Pipelines
 
-*Under the Hood · Edition 01*
+*Under the Hood · Series 1*
 
-## What to expect
+A successful run tells you the job finished. This series is about what makes you trust the number it produced. It covers batch ETL and ELT through eight production questions.
 
-- Two technical posts a week for four weeks, focused on batch ETL and ELT.
-- Practical examples where they help explain how a mechanism works, what it guarantees, where it falls short, and what trade-offs it introduces.
+## Topics
 
-## Eight production questions
-
-| Week | Concept | Production question |
+| # | Topic | Production question |
 | --- | --- | --- |
-| 1 | Data grain and identity | What does one row represent, and which fields uniquely identify it at that grain? |
-| 1 | Partitioning | Should an order land in the partition for the day it was placed or the day it arrived? |
-| 2 | Incremental processing | How does each run pick up new and changed records without skipping any? |
-| 2 | Idempotency | If a run fails halfway through, how can a retry leave the same result as one successful run? |
-| 3 | Late-arriving data | How should a late order change a daily total that readers already use? |
-| 3 | Schema evolution and compatibility | Which schema changes can existing readers handle, and which can break them? |
-| 4 | Backfills and reprocessing | How can we rebuild a month of history while daily runs continue? |
-| 4 | Data quality and reconciliation | The job succeeded. How do we check that the output agrees with the source? |
+| 01 | Data grain and identity | What does one row represent, and which fields uniquely identify it at that grain? |
+| 02 | Partitioning | Should an order land in the partition for the day it was placed or the day it arrived? |
+| 03 | Incremental processing | How does each run pick up new and changed records without skipping any? |
+| 04 | Idempotency | If a run fails halfway through, how can a retry leave the same result as one successful run? |
+| 05 | Late-arriving data | How should a late order change a daily total that readers already use? |
+| 06 | Schema evolution and compatibility | Which schema changes can existing readers handle, and which can break them? |
+| 07 | Backfills and reprocessing | How can we rebuild a month of history while daily runs continue? |
+| 08 | Data quality and reconciliation | The job succeeded. How do we check that the output agrees with the source? |
+
+Each topic links to its page once it is added.
+
+## How each topic is organized
+
+1. A production question, with a short scenario.
+2. A practical example using synthetic data.
+3. What happens and why.
+4. What the mechanism guarantees, and where the guarantee ends.
+5. The decision to take away.
+6. One question to ask in your next design or code review.
+7. Sources.
+
+## Who this is for
+
+Data engineers, analytics engineers and technical leads who build or review batch pipelines.
 
 [Back to Under the Hood](../README.md)
