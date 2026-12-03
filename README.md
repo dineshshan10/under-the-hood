@@ -1,29 +1,27 @@
 # Under the Hood: Data Engineering in Production
 
-By [Dinesh Shankar](https://www.linkedin.com/in/dishanka)
+*An engineering series by [Dinesh Shankar](https://www.linkedin.com/in/dishanka)*
 
-A daily orders pipeline fails halfway through. You rerun it. The job turns green, but did any orders get counted twice?
+> The job succeeded. What would make you trust the number it produced?
 
-## Why I am building this
+I am Dinesh, a senior data engineer. I am building Under the Hood to explain the decisions that are easy to miss when a pipeline runs as expected. Those decisions become visible when data arrives late, a retry runs twice, or two reports disagree.
 
-I want to make the decisions behind production data systems easier to see and reason about. A green job tells us the run finished. To know whether the numbers are right, we have to understand what the pipeline read, what it wrote, and what happens when we run it again.
+This is the home for my series on how production data systems behave. I start with a question you might hear in a design review or an incident, then use a small example to make the mechanics and trade-offs visible.
 
-Under the Hood is the home for my writing on those decisions. My goal is to give data engineers a way to reason through a design review, a failed run, or a number that looks off.
+**[Start with Building Reliable Data Pipelines →](./01-building-reliable-data-pipelines/README.md)**
 
-## What to expect
+## What we will work through
 
-Each topic starts with a real engineering question and uses a small scenario to work through it. We trace what happens to the data, where the design can fail, and what trade-offs come with the fix.
+Imagine a daily orders report. One order comes in a day late. Another appears on three rows. Then yesterday’s job has to run again. What should change in the report, and how would we prove the new total is right?
 
-Here is one question we can follow all the way through a pipeline.
+- **Start with one row.** What does it represent? What identifies it? Where should it land?
+- **Follow what changes.** How does a batch pick up new records, handle a safe retry, or correct a published total when an order arrives late?
+- **Keep history trustworthy.** How do readers handle a schema change? How do we rebuild old data and reconcile it with the source?
 
-```mermaid
-flowchart LR
-    A["A batch of orders arrives"] --> B["The run writes some orders"]
-    B --> C["The run fails"]
-    C --> D["The same batch runs again"]
-    D --> E["Is each order counted once?"]
-```
+The [topic guide](./01-building-reliable-data-pipelines/README.md) lays out all eight questions in the order we will explore them. We start with **data grain and identity**, using one order that legitimately appears on multiple rows.
 
-## Start here
+## Find your way in
 
-[**Building Reliable Data Pipelines**](./01-building-reliable-data-pipelines/README.md) follows a batch orders pipeline through eight production decisions. Start with what a single row means, then work through safe retries, late data, backfills, and how to check the result against the source.
+- **New to data engineering?** Follow one order through the pipeline and see why getting the meaning of a row right matters.
+- **Building pipelines today?** Take the questions about retries, late data, and backfills into the next pipeline you design or debug.
+- **Reviewing designs across teams?** Use the scenarios to probe the guarantees a design makes, the failure modes it leaves open, and the evidence that would change your mind.
