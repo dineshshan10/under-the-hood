@@ -1,8 +1,12 @@
 # Building Reliable Data Pipelines
 
-A daily orders pipeline runs again after a failure. Will it count any orders twice? What happens when an order arrives after the daily total is published?
+*Under the Hood · [Dinesh Shankar](https://www.linkedin.com/in/dishanka)*
 
-This guide explores eight decisions behind reliable batch data pipelines, from defining a row to checking whether the numbers are right.
+> A daily orders report finishes on time. Then an order from yesterday arrives this morning. Which day should change, and what needs to run again?
+
+That is the kind of question that makes batch reliability practical. To answer it, we need to know what a row represents, how a run finds changes, and how a correction reaches the people who use the report.
+
+We start with one order that shows up on multiple rows. From there, we follow the same kind of pipeline through late data, failed runs, schema changes, and historical rebuilds.
 
 ## Eight production questions
 
