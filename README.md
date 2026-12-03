@@ -2,9 +2,7 @@
 
 *By [Dinesh Shankar](https://www.linkedin.com/in/dishanka)*
 
-Under the Hood is an ongoing exploration of how production data systems work. Going under the hood means understanding what a system does, why it behaves that way, and where its guarantees end.
-
-I’m writing this to get clearer about the decisions we make when we build, operate, and change data systems.
+Under the Hood explains how production data systems work: what these systems do, why they behave the way they do, and where their guarantees end. The goal is to make the decisions that keep data systems reliable as we build, operate, and change them.
 
 ## What to expect
 
@@ -24,4 +22,4 @@ I love talking about data engineering. I’ve worked with teams moving data betw
 
 I like learning by building things, working through what surprises me, and sharing what I learn along the way.
 
-The views here are my own. If you spot an error or think I’ve missed an important detail, I welcome corrections.
+The views here are my own. If you spot an error or think I’ve missed an important detail please open a issue or reach out. Corrections welcome.
