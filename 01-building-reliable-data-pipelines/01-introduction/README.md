@@ -20,4 +20,4 @@ Consider two outputs for the same order. One groups by the day the order was pla
 - If Monday’s total needs a correction, what inputs and outputs should you revisit?
 - If the correction runs twice, how would you check that the order was counted once?
 
-[Back to the edition roadmap](../README.md)
+[Next · Data grain and identity](../02-grain-and-identity/README.md) · [Back to the edition roadmap](../README.md)

@@ -15,7 +15,7 @@ Generate the TPC-H benchmark once in DuckDB and reuse the local database as the 
 
 | # | Topic | Production question |
 | --- | --- | --- |
-| 01 | Data grain and identity | What does one row represent, and which fields uniquely identify it at that grain? |
+| 01 | [Data grain and identity](02-grain-and-identity/README.md) | What does one row represent, and which fields uniquely identify it at that grain? |
 | 02 | Partitioning | Should an order land in the partition for the day it was placed or the day it arrived? |
 | 03 | Incremental processing | How does each run pick up new and changed records without skipping any? |
 | 04 | Idempotency | If a run fails halfway through, how can a retry leave the same result as one successful run? |
