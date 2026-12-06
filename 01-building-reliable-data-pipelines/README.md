@@ -2,9 +2,9 @@
 
 ![Under the Hood · Series 1 · Building Reliable Data Pipelines by Dinesh Shankar](./series-1-banner.svg)
 
-Tuesday’s order report finished on time. An hour later, an order placed on Monday arrived. Do you correct Monday’s total? If you rerun the job, how do you make sure the order is counted once?
+The data pipeline finished on time. An hour later, an order placed on Monday arrived. Do you correct Monday’s total? If you rerun the job, how do you make sure the order is counted once?
 
-This series works through decisions like these in batch data pipelines, from defining a row to checking that a published report agrees with its source.
+In the first series of Under the Hood, I’ll work through decisions like these in batch data pipelines, from defining what a row represents to checking that a published report agrees with its source.
 
 ## Who this is for
 
