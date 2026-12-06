@@ -1,4 +1,4 @@
-# Under the Hood: Data Engineering in Production
+# Under the Hood · Data Engineering in Production
 
 Under the Hood is where I write about how data systems work in production. I’m interested in what happens when data arrives late, a job fails halfway through, or a change upstream reaches people who depend on the result. These are the situations that shape how we design, operate, and trust data systems.
 
