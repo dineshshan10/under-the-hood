@@ -4,6 +4,13 @@
 
 A successful run tells you the job finished. This series is about what makes you trust the number it produced. It covers batch ETL and ELT through eight production questions.
 
+## Getting started
+
+Generate the TPC-H benchmark once in DuckDB and reuse the local database as the topics build on one another.
+
+- [00 · Setup](00-setup/README.md)
+- [01 · Introduction](01-introduction/README.md)
+
 ## Topics
 
 | # | Topic | Production question |
@@ -21,13 +28,9 @@ Each topic links to its page once it is added.
 
 ## How each topic is organized
 
-1. A production question, with a short scenario.
-2. A practical example using synthetic data.
-3. What happens and why.
-4. What the mechanism guarantees, and where the guarantee ends.
-5. The decision to take away.
-6. One question to ask in your next design or code review.
-7. Sources.
+- **Understand** the production question and the data it depends on.
+- **Explore** the behavior with guided examples.
+- **Think** through practical questions and decide how you would validate your approach.
 
 ## Who this is for
 
