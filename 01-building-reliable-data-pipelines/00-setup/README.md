@@ -1,4 +1,4 @@
-# Set up TPC-H in DuckDB for Under the hood series.
+# Set up TPC-H in DuckDB for Under the Hood
 
 ## What you will work with
 
@@ -57,6 +57,8 @@ CALL dbgen(sf = 0.01);
 
 ## Check your setup
 
+Record your DuckDB version with `SELECT version();` so results can be reproduced. A tested version for this guide has not yet been recorded.
+
 Run these in the same DuckDB session.
 
 ```sql
@@ -65,7 +67,28 @@ SELECT COUNT(*) AS order_count FROM orders;
 DESCRIBE lineitem;
 ```
 
-At scale factor `0.01`, expect eight tables and 15,000 orders. In `lineitem`, find the order key and the line number. You will use both in the grain exercise.
+Expected results at scale factor `0.01` (from the benchmark schema and scale, not a recorded execution):
+
+| Query | Expected result |
+|---|---|
+| `SHOW TABLES` | `customer`, `lineitem`, `nation`, `orders`, `part`, `partsupp`, `region`, `supplier` |
+| Order count | `15000` |
+| `DESCRIBE lineitem` | Includes `l_orderkey` and `l_linenumber`, the two fields used together in the grain exercise. |
+
+## Shared experiment conventions
+
+Keep the generated TPC-H tables unchanged. Use temporary tables or views for experiments; use separately named derived tables when results need to survive a session.
+
+TPC-H is a benchmark snapshot, not a change log. When an episode needs operational behavior, derive deterministic synthetic records from the same orders or lines and document the transformation.
+
+| Field | Meaning |
+|---|---|
+| `o_orderdate` | Original business date from TPC-H. |
+| `arrival_ts` | Simulated UTC timestamp when a record reaches the pipeline; distinct from business date. |
+| `event_id` | Stable identity of a simulated change event, retained on replay. |
+| `source_version` | Increasing version within the same business identity; a correction advances it. |
+
+A replay repeats the same event ID, business identity, version and payload; a new correction has a new event ID and a higher version. Arrival time may differ between delivery attempts. Each experiment will define its deterministic arrival delays and changed values. These fields are added only to derived data, not the original benchmark tables.
 
 ## Reuse the database
 
