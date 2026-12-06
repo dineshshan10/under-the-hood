@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="tpch-joins" name="TPC-H joins">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1510" pageHeight="990">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="join-0" edge="1" source="nation" target="region" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join-1" edge="1" source="customer" target="nation" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;exitX=0.0;exitY=0.4056603773584906;entryX=1.0;entryY=0.4056603773584906;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join-2" edge="1" source="orders" target="customer" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;exitX=0.5;exitY=0.0;entryX=0.5;entryY=0.9905660377358491;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join-3" edge="1" source="lineitem" target="orders" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;exitX=0.5;exitY=0.0;entryX=0.5;entryY=0.9905660377358491;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join-4" edge="1" source="supplier" target="nation" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;exitX=0.0;exitY=0.49056603773584906;entryX=0.7608695652173914;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="800" y="180" />
+              <mxPoint x="800" y="264" />
+              <mxPoint x="275" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join-5" edge="1" source="partsupp" target="supplier" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;exitX=0.5;exitY=0.0;entryX=0.5;entryY=0.9905660377358491;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join-6" edge="1" source="partsupp" target="part" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;exitX=1.0;exitY=0.42452830188679247;entryX=0.5;entryY=1.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1335" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join-7" edge="1" source="lineitem" target="partsupp" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#475569;strokeWidth=2;exitX=1.0;exitY=0.5;entryX=0.5;entryY=0.9905660377358491;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1065" y="852" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="region" value="&lt;div style=&quot;font-size:19px;font-weight:bold;background:#e7edf4;padding:8px 15px;&quot;&gt;region&lt;/div&gt;&lt;div style=&quot;font-family:monospace;font-size:14px;line-height:24px;padding:8px 15px;&quot;&gt;PK&amp;nbsp;&amp;nbsp;r_regionkey&lt;/div&gt;" style="rounded=1;arcSize=8;html=1;align=left;verticalAlign=top;fontFamily=Arial;whiteSpace=wrap;spacing=0;fillColor=#ffffff;strokeWidth=2;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="128" width="230" height="82" />
+        </mxCell>
+        <mxCell id="nation" value="&lt;div style=&quot;font-size:19px;font-weight:bold;background:#e7edf4;padding:8px 15px;&quot;&gt;nation&lt;/div&gt;&lt;div style=&quot;font-family:monospace;font-size:14px;line-height:24px;padding:8px 15px;&quot;&gt;PK&amp;nbsp;&amp;nbsp;n_nationkey&lt;br&gt;FK&amp;nbsp;&amp;nbsp;n_regionkey&lt;/div&gt;" style="rounded=1;arcSize=8;html=1;align=left;verticalAlign=top;fontFamily=Arial;whiteSpace=wrap;spacing=0;fillColor=#ffffff;strokeWidth=2;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="360" width="230" height="106" />
+        </mxCell>
+        <mxCell id="customer" value="&lt;div style=&quot;font-size:19px;font-weight:bold;background:#dbeafe;padding:8px 15px;&quot;&gt;customer&lt;/div&gt;&lt;div style=&quot;font-family:monospace;font-size:14px;line-height:24px;padding:8px 15px;&quot;&gt;PK&amp;nbsp;&amp;nbsp;c_custkey&lt;br&gt;FK&amp;nbsp;&amp;nbsp;c_nationkey&lt;/div&gt;" style="rounded=1;arcSize=8;html=1;align=left;verticalAlign=top;fontFamily=Arial;whiteSpace=wrap;spacing=0;fillColor=#ffffff;strokeWidth=2;strokeColor=#4874ad;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="360" width="230" height="106" />
+        </mxCell>
+        <mxCell id="orders" value="&lt;div style=&quot;font-size:19px;font-weight:bold;background:#dbeafe;padding:8px 15px;&quot;&gt;orders&lt;/div&gt;&lt;div style=&quot;font-family:monospace;font-size:14px;line-height:24px;padding:8px 15px;&quot;&gt;PK&amp;nbsp;&amp;nbsp;o_orderkey&lt;br&gt;FK&amp;nbsp;&amp;nbsp;o_custkey&lt;/div&gt;" style="rounded=1;arcSize=8;html=1;align=left;verticalAlign=top;fontFamily=Arial;whiteSpace=wrap;spacing=0;fillColor=#ffffff;strokeWidth=2;strokeColor=#4874ad;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="565" width="230" height="106" />
+        </mxCell>
+        <mxCell id="lineitem" value="&lt;div style=&quot;font-size:19px;font-weight:bold;background:#dbeafe;padding:8px 15px;&quot;&gt;lineitem&lt;/div&gt;&lt;div style=&quot;font-family:monospace;font-size:14px;line-height:24px;padding:8px 15px;&quot;&gt;PK,&amp;nbsp;FK&amp;nbsp;&amp;nbsp;l_orderkey&lt;br&gt;PK&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;l_linenumber&lt;br&gt;FK&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;l_partkey&lt;br&gt;FK&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;l_suppkey&lt;/div&gt;" style="rounded=1;arcSize=8;html=1;align=left;verticalAlign=top;fontFamily=Arial;whiteSpace=wrap;spacing=0;fillColor=#ffffff;strokeWidth=2;strokeColor=#4874ad;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="775" width="230" height="154" />
+        </mxCell>
+        <mxCell id="supplier" value="&lt;div style=&quot;font-size:19px;font-weight:bold;background:#e7edf4;padding:8px 15px;&quot;&gt;supplier&lt;/div&gt;&lt;div style=&quot;font-family:monospace;font-size:14px;line-height:24px;padding:8px 15px;&quot;&gt;PK&amp;nbsp;&amp;nbsp;s_suppkey&lt;br&gt;FK&amp;nbsp;&amp;nbsp;s_nationkey&lt;/div&gt;" style="rounded=1;arcSize=8;html=1;align=left;verticalAlign=top;fontFamily=Arial;whiteSpace=wrap;spacing=0;fillColor=#ffffff;strokeWidth=2;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="950" y="128" width="230" height="106" />
+        </mxCell>
+        <mxCell id="part" value="&lt;div style=&quot;font-size:19px;font-weight:bold;background:#e7edf4;padding:8px 15px;&quot;&gt;part&lt;/div&gt;&lt;div style=&quot;font-family:monospace;font-size:14px;line-height:24px;padding:8px 15px;&quot;&gt;PK&amp;nbsp;&amp;nbsp;p_partkey&lt;/div&gt;" style="rounded=1;arcSize=8;html=1;align=left;verticalAlign=top;fontFamily=Arial;whiteSpace=wrap;spacing=0;fillColor=#ffffff;strokeWidth=2;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1220" y="360" width="230" height="82" />
+        </mxCell>
+        <mxCell id="partsupp" value="&lt;div style=&quot;font-size:19px;font-weight:bold;background:#e7edf4;padding:8px 15px;&quot;&gt;partsupp&lt;/div&gt;&lt;div style=&quot;font-family:monospace;font-size:14px;line-height:24px;padding:8px 15px;&quot;&gt;PK,&amp;nbsp;FK&amp;nbsp;&amp;nbsp;ps_partkey&lt;br&gt;PK,&amp;nbsp;FK&amp;nbsp;&amp;nbsp;ps_suppkey&lt;/div&gt;" style="rounded=1;arcSize=8;html=1;align=left;verticalAlign=top;fontFamily=Arial;whiteSpace=wrap;spacing=0;fillColor=#ffffff;strokeWidth=2;strokeColor=#64748b;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="950" y="565" width="230" height="106" />
+        </mxCell>
+        <mxCell id="join-label-0" value="n_regionkey = r_regionkey" style="text;html=1;align=center;verticalAlign=middle;fillColor=#f8fafc;fontFamily=Menlo;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="107.0" y="273.5" width="216" height="23" />
+        </mxCell>
+        <mxCell id="join-label-1" value="c_nationkey&lt;br&gt;= n_nationkey" style="text;html=1;align=center;verticalAlign=middle;fillColor=#f8fafc;fontFamily=Menlo;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="340.0" y="363.0" width="120" height="40" />
+        </mxCell>
+        <mxCell id="join-label-2" value="o_custkey = c_custkey" style="text;html=1;align=center;verticalAlign=middle;fillColor=#f8fafc;fontFamily=Menlo;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="493.0" y="503.5" width="184" height="23" />
+        </mxCell>
+        <mxCell id="join-label-3" value="l_orderkey = o_orderkey" style="text;html=1;align=center;verticalAlign=middle;fillColor=#f8fafc;fontFamily=Menlo;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="485.0" y="710.5" width="200" height="23" />
+        </mxCell>
+        <mxCell id="join-label-4" value="s_nationkey = n_nationkey" style="text;html=1;align=center;verticalAlign=middle;fillColor=#f8fafc;fontFamily=Menlo;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="442.0" y="252.5" width="216" height="23" />
+        </mxCell>
+        <mxCell id="join-label-5" value="ps_suppkey = s_suppkey" style="text;html=1;align=center;verticalAlign=middle;fillColor=#f8fafc;fontFamily=Menlo;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="969.0" y="408.5" width="192" height="23" />
+        </mxCell>
+        <mxCell id="join-label-6" value="ps_partkey = p_partkey" style="text;html=1;align=center;verticalAlign=middle;fillColor=#f8fafc;fontFamily=Menlo;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1239.0" y="518.5" width="192" height="23" />
+        </mxCell>
+        <mxCell id="join-label-7" value="l_partkey = ps_partkey&lt;br&gt;AND l_suppkey = ps_suppkey" style="text;html=1;align=center;verticalAlign=middle;fillColor=#f8fafc;fontFamily=Menlo;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="769.0" y="832.0" width="224" height="40" />
+        </mxCell>
+        <mxCell id="title" value="TPC-H table joins" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=30;fontColor=#172b4d;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="28" width="1100" height="41" />
+        </mxCell>
+        <mxCell id="subtitle" value="Arrows point to the lookup table. Match every key shown on the arrow." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#172b4d;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="75" width="1250" height="29" />
+        </mxCell>
+        <mxCell id="legend" value="PK  Row identity   ·   FK  Lookup key   ·   Blue tables are used in Episode 01." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#172b4d;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="938" width="1300" height="26" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

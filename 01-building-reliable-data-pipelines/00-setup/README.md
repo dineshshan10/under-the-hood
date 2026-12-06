@@ -21,17 +21,9 @@ Under the Hood uses the same tables across episodes so you can reuse the databas
 
 Each arrow points from a table to the table it looks up. The label shows the columns to match.
 
-```mermaid
-flowchart TD
-    orders -->|o_custkey = c_custkey| customer
-    lineitem -->|l_orderkey = o_orderkey| orders
-    lineitem -->|"l_partkey = ps_partkey AND l_suppkey = ps_suppkey"| partsupp
-    partsupp -->|ps_partkey = p_partkey| part
-    partsupp -->|ps_suppkey = s_suppkey| supplier
-    customer -->|c_nationkey = n_nationkey| nation
-    supplier -->|s_nationkey = n_nationkey| nation
-    nation -->|n_regionkey = r_regionkey| region
-```
+![TPC-H join diagram showing eight tables and the keys used to join them](tpch-joins.png)
+
+[Download the editable draw.io diagram](tpch-joins.drawio)
 
 For Episode 01, follow `lineitem → orders → customer`. Each line belongs to one order. Joining from orders to lines can repeat the order total once per line.
 
