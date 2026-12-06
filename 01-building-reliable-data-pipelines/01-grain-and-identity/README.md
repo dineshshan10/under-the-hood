@@ -8,7 +8,7 @@ Start with the [shared TPC-H setup](../00-setup/README.md) and run the queries i
 
 You are designing a daily customer report with order totals and line-level return indicators. First decide what a row means at each step.
 
-Grain describes what one row represents. Identity is the set of fields that uniquely identifies a row at that grain.
+Grain describes what one row represents. Identity is the set of fields intended to uniquely identify a row at that grain. A constraint, such as a primary key, is a database mechanism that can enforce uniqueness and non-nullability. A declared business identity is not proof that the stored data satisfies it.
 
 | Table | One row per | Identity |
 |---|---|---|
@@ -30,9 +30,44 @@ SELECT
 FROM lineitem;
 ```
 
-Expect fewer distinct orders than rows. The composite identity should count each line once.
+Predict before running: should the number of distinct order keys equal the number of line rows? Expect fewer distinct orders than rows. The composite identity should count each line once.
+
+Check both parts of that identity contract explicitly:
+
+```sql
+SELECT COUNT(*) AS null_key_rows
+FROM lineitem
+WHERE l_orderkey IS NULL OR l_linenumber IS NULL;
+
+SELECT l_orderkey, l_linenumber, COUNT(*) AS row_count
+FROM lineitem
+GROUP BY l_orderkey, l_linenumber
+HAVING COUNT(*) > 1;
+```
+
+Expect zero null-key rows and no duplicate groups. Apply the same checks to `o_orderkey` in `orders` and `c_custkey` in `customer` before relying on their uniqueness.
 
 ### 2. Sum order values before and after a join
+
+Break it deliberately: inspect a single order with multiple lines before summing the joined table. Predict how many times its order total will appear.
+
+```sql
+WITH sample_order AS (
+    SELECT l_orderkey
+    FROM lineitem
+    GROUP BY l_orderkey
+    HAVING COUNT(*) > 1
+    ORDER BY l_orderkey
+    LIMIT 1
+)
+SELECT o.o_orderkey, l.l_linenumber, o.o_totalprice
+FROM orders o
+JOIN lineitem l ON o.o_orderkey = l.l_orderkey
+JOIN sample_order s ON o.o_orderkey = s.l_orderkey
+ORDER BY l.l_linenumber;
+```
+
+The same order total appears on every matching line. Now compare the totals across the dataset.
 
 ```sql
 SELECT SUM(o_totalprice) AS order_total
@@ -45,7 +80,7 @@ FROM orders
 JOIN lineitem ON o_orderkey = l_orderkey;
 ```
 
-The join produces one row per line. Each order total appears once per matching line, so summing it after the join inflates the result.
+Assuming one matching order per line, the join produces one row per line. Each order total appears once per matching line, so summing it after the join inflates the result.
 
 ### 3. Inspect flags within one order
 
@@ -60,22 +95,22 @@ At scale factor `0.01`, this order has lines with different flags. To describe t
 
 ## Think
 
-Use the same dataset for three open exercises. For each one, write down the grain, the identity, and how you would check the result.
+Use the same dataset for three open exercises. For each one, write down the grain, the identity, and how you would check the result. Make the engineering decision: choose the grain and identity that preserve the intended measure, and explain why.
 
-### 1. Define the return metrics
+### 1. Beginner · Catch bad deduplication
 
-- **Scenario** · A report asks for a count of “returns” from `lineitem`.
-- **Task** · Define three measures: lines marked returned, orders with any returned line, and orders with every line marked returned.
-- **Questions** · What unit does each measure count? How should an order with mixed flags contribute? What would change if the business asked for returns processed on a particular day?
+- **Scenario** · A rerunnable pipeline deduplicates order lines using only `l_orderkey`.
+- **Task** · Choose a sample order and design checks that would catch lost lines before the report ships.
+- **Questions** · What would the counts tell you before and after deduplication? How would you distinguish a replayed line from two valid lines on the same order? What evidence would you need when two versions share the same line identity?
 
-### 2. Design a daily customer summary
+### 2. Intermediate · Design a daily customer summary
 
 - **Scenario** · A customer places several orders on the same day, and each order can have multiple lines.
 - **Task** · Design a summary by customer and order date. Include order count, line count, original order value and the three return-flag measures.
 - **Questions** · Which date belongs in the key? At what grain should you calculate each measure? How would you reconcile the daily order value against the source orders?
 
-### 3. Catch bad deduplication
+### 3. Advanced · Define the return metrics
 
-- **Scenario** · A rerunnable pipeline deduplicates order lines using only `l_orderkey`.
-- **Task** · Choose a sample order and design checks that would catch lost lines before the report ships.
-- **Questions** · What would the counts tell you before and after deduplication? How would you distinguish a replayed line from two valid lines on the same order? What evidence would you need when two versions share the same line identity?
+- **Scenario** · A report asks for a count of “returns” from `lineitem`.
+- **Task** · Define three measures: lines marked returned, orders with any returned line, and orders with every line marked returned.
+- **Questions** · What unit does each measure count? How should an order with mixed flags contribute? What would change if the business asked for returns processed on a particular day?
