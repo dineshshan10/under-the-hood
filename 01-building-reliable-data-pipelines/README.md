@@ -43,4 +43,3 @@ Run the [one-time DuckDB setup](00-setup/README.md) to generate TPC-H, a synthet
 
 Each topic links to its page once it is added.
 
-[Back to Under the Hood](../README.md)
