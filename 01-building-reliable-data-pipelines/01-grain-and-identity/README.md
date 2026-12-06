@@ -6,13 +6,13 @@ Start with the [shared TPC-H setup](../00-setup/README.md) and run the queries i
 
 ## Understand
 
-**Scenario:** Build a daily customer report with order totals and line-level return indicators.
+**Scenario** Build a daily customer report with order totals and line-level return indicators.
 
 Before writing SQL, decide what a row represents at each step.
 
-- **Grain:** What does one row represent?
-- **Identity:** Which fields are intended to uniquely identify that row?
-- **Constraint:** How does the database enforce the rule? A primary key enforces uniqueness and non-nullability.
+- **Grain** What does one row represent?
+- **Identity** Which fields are intended to uniquely identify that row?
+- **Constraint** How does the database enforce the rule? A primary key enforces uniqueness and non-nullability.
 
 Declaring an identity does not prove the data satisfies it.
 
@@ -22,7 +22,7 @@ Declaring an identity does not prove the data satisfies it.
 | `orders` | Order | `o_orderkey` |
 | `lineitem` | Line within an order | `l_orderkey`, `l_linenumber` |
 
-**Know the dataset:**
+**Know the dataset**
 
 - TPC-H is synthetic benchmark data.
 - `l_returnflag = 'R'` marks a returned line.
@@ -33,7 +33,7 @@ Declaring an identity does not prove the data satisfies it.
 
 ### 1. Compare order and line identities
 
-**Predict before running:** Should the number of distinct order keys equal the number of line rows?
+**Predict before running** Should the number of distinct order keys equal the number of line rows?
 
 ```sql
 SELECT
@@ -43,12 +43,12 @@ SELECT
 FROM lineitem;
 ```
 
-**Expected result:**
+**Expected result**
 
 - Fewer distinct orders than line rows.
 - The composite identity should count each line once.
 
-Check both parts of that identity contract explicitly:
+Check both parts of that identity contract explicitly.
 
 ```sql
 SELECT COUNT(*) AS null_key_rows
@@ -61,7 +61,7 @@ GROUP BY l_orderkey, l_linenumber
 HAVING COUNT(*) > 1;
 ```
 
-**Expected result:**
+**Expected result**
 
 - Zero rows with null key fields.
 - No duplicate key groups.
@@ -69,7 +69,7 @@ HAVING COUNT(*) > 1;
 
 ### 2. Sum order values before and after a join
 
-**Break it deliberately:**
+**Break it deliberately**
 
 - Pick an order with multiple lines.
 - Predict how many times its total will appear after the join.
@@ -107,8 +107,8 @@ JOIN lineitem ON o_orderkey = l_orderkey;
 
 **What changed?**
 
-- Before the join: one row per order.
-- After the join: one row per line, assuming exactly one matching order per line.
+- Before the join · one row per order.
+- After the join · one row per line, assuming exactly one matching order per line.
 - The order total repeats on each matching line.
 - Summing the repeated order totals inflates the result in this dataset.
 
@@ -121,7 +121,7 @@ WHERE l_orderkey = 3
 ORDER BY l_linenumber;
 ```
 
-**What to look for:**
+**What to look for**
 
 - At scale factor `0.01`, this order is expected to have lines with different flags.
 - Check all its lines before deciding whether any or all are marked returned.
@@ -130,13 +130,13 @@ ORDER BY l_linenumber;
 
 Use the same dataset for all three exercises.
 
-**Make the engineering decision:**
+**Make the engineering decision**
 
 - Define the grain and identity.
 - Decide how to preserve the intended measure.
 - Explain how to verify the result.
 
-### 1. Beginner · Catch bad deduplication
+### Level 1 · Catch bad deduplication
 
 - **Scenario** · A rerunnable pipeline deduplicates order lines using only `l_orderkey`.
 - **Task** · Choose a sample order and design checks that would catch lost lines before the report ships.
@@ -145,19 +145,19 @@ Use the same dataset for all three exercises.
   - How can we distinguish a replayed line from two valid lines on the same order?
   - What evidence is needed when two versions share the same line identity?
 
-### 2. Intermediate · Design a daily customer summary
+### Level 2 · Design a daily customer summary
 
 - **Scenario** · A customer places several orders on the same day, and each order can have multiple lines.
 - **Task** · Design a summary by customer and order date.
   - Order count and line count.
   - Original order value.
-  - The three return-flag measures from Exercise 3.
+  - The three return-flag measures from Level 3.
 - **Questions**
   - Which date belongs in the key?
   - At what grain should each measure be calculated?
   - How can we reconcile the daily order value against the source orders?
 
-### 3. Advanced · Define the return metrics
+### Level 3 · Define the return metrics
 
 - **Scenario** · A report asks for a count of “returns” from `lineitem`.
 - **Task** · Define three measures:
