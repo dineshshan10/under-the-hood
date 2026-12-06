@@ -18,13 +18,15 @@ Data engineers, analytics engineers, and technical leads who build or review bat
 
 The late order in the opening example ties these decisions together. A report by order date and a report by arrival date can place the same order on different days. The people using each report need to know which date it represents.
 
+By the end of this series, we will have worked through the decisions needed to build, operate, recover, and validate a reliable batch data pipeline using the same dataset.
+
 ## How to follow along
 
 Run the [one-time DuckDB setup](00-setup/README.md) to generate TPC-H, a synthetic dataset with customers, orders, and order lines. Reuse the same database across episodes.
 
 - **Understand** the production question and what the relevant rows represent.
-- **Explore** it with guided SQL. Run the queries and compare what comes back.
-- **Think** through a few open questions. For the late order, what would you rerun, and how would you check that the correction worked?
+- **Explore** it with guided SQL. Predict the result before running a query. Where useful, deliberately break an assumption and compare what comes back.
+- **Think** through a few open questions and make an engineering decision based on the evidence. For the late order, what would you rerun, and how would you check that the correction worked?
 
 [Start Episode 01 · Data grain and identity](01-grain-and-identity/README.md)
 
