@@ -1,4 +1,4 @@
-# 00 · Set up TPC-H in DuckDB
+# Set up TPC-H in DuckDB for Under the hood series.
 
 ## What you will work with
 
