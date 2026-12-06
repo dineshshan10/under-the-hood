@@ -23,8 +23,6 @@ Each arrow points from a table to the table it looks up. The label shows the col
 
 ![TPC-H join diagram showing eight tables and the keys used to join them](tpch-joins.png)
 
-[Download the editable draw.io diagram](tpch-joins.drawio)
-
 For Episode 01, follow `lineitem → orders → customer`. Each line belongs to one order. Joining from orders to lines can repeat the order total once per line.
 
 For supplier details about a specific part, join `lineitem` to `partsupp` on **both** the part and supplier keys. [TPC-H specification, section 1.4](https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-h_v3.0.1.pdf#page=14)
