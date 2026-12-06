@@ -2,24 +2,22 @@
 
 *By [Dinesh Shankar](https://www.linkedin.com/in/dishanka)*
 
-Under the Hood explains how production data systems work: what these systems do, why they behave the way they do, and where their guarantees end. The goal is to make the decisions that keep data systems reliable as we build, operate, and change them.
+A pipeline can finish on time and still publish a number nobody should trust. Under the Hood looks at the engineering decisions behind numbers people rely on, from what a row means to how a system recovers from a failure.
 
-## What to expect
+## Start here
 
-Each topic starts with a production question. A small example helps show what happens and why, what you can rely on, and which trade-offs matter when you make a design decision.
+[**Edition 01 · Building Reliable Data Pipelines**](01-building-reliable-data-pipelines/README.md) is underway. We start with batch pipelines because the same decisions show up in almost every data system. Follow an order from its first appearance in a report through late arrivals, retries, and backfills.
 
-## Who this is for
+[Read Episode 01 · Data grain and identity](01-building-reliable-data-pipelines/02-grain-and-identity/README.md)
 
-Data engineers, analytics engineers, and technical leads who build, operate, or review data pipelines. It’s also for anyone curious about what the tools they use are doing under the hood.
+## What comes next
 
-## Explore
+Next in this edition is partitioning. If an order was placed on Monday and arrived on Tuesday, which day should own the data? From there, we’ll look at picking up changes, running jobs safely again, and checking the result against the source.
 
-[**Building Reliable Data Pipelines**](./01-building-reliable-data-pipelines/README.md) · Eight questions about batch ETL and ELT, from what one row represents to how you verify the final result.
+Beyond batch pipelines, two questions I want to explore are how a lakehouse table handles competing writes and what a distributed job has to redo when a worker fails. Those are directions for future editions.
 
 ## About me
 
-I love talking about data engineering. I’ve worked with teams moving data between platforms and figuring out who should own it. Both gave me plenty to stay curious about.
+I love talking about data engineering. Working with teams moving data between platforms and figuring out who should own it gave me plenty to stay curious about.
 
-I like learning by building things, working through what surprises me, and sharing what I learn along the way.
-
-The views here are my own. If you spot an error or think I’ve missed an important detail please open a issue or reach out. Corrections welcome.
+The views here are my own. If you spot an error or have a different take, [open an issue](https://github.com/dineshshan10/under-the-hood/issues) or reach out.
