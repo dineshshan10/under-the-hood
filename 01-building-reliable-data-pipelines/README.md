@@ -2,9 +2,9 @@
 
 ![Under the Hood · Series 1 · Building Reliable Data Pipelines by Dinesh Shankar](./series-1-banner.svg)
 
-The data pipeline finished on time. An hour later, an order placed on Monday arrived. Do you correct Monday’s total? If you rerun the job, how do you make sure the order is counted once?
+A successful pipeline run does not guarantee correct data.
 
-In the first series of Under the Hood, I’ll work through decisions like these in batch data pipelines, from defining what a row represents to checking that a published report agrees with its source.
+In this series, we explore how to build batch data pipelines that remain reliable through retries, late arrivals, source changes, and historical reprocessing.
 
 ## Who this is for
 
@@ -16,8 +16,6 @@ Data engineers, analytics engineers, and technical leads who build or review bat
 2. **Process changes.** Pick up new and updated records incrementally. Make retries safe, decide how to handle late arrivals, and understand what happens when the input schema changes.
 3. **Repair and verify.** Backfill a period of history and reconcile the output against the source before people rely on the corrected numbers.
 
-The late order in the opening example ties these decisions together. A report by order date and a report by arrival date can place the same order on different days. The people using each report need to know which date it represents.
-
 By the end of this series, we will have worked through the decisions needed to build, operate, recover, and validate a reliable batch data pipeline using the same dataset.
 
 ## How to follow along
@@ -26,7 +24,9 @@ Run the [one-time DuckDB setup](00-setup/README.md) to generate TPC-H, a synthet
 
 - **Understand** the production question and what the relevant rows represent.
 - **Explore** it with guided SQL. Predict the result before running a query. Where useful, deliberately break an assumption and compare what comes back.
-- **Think** through a few open questions and make an engineering decision based on the evidence. For the late order, what would you rerun, and how would you check that the correction worked?
+- **Think** through a few open questions and make an engineering decision based on the evidence.
+
+Each episode uses short paragraphs and focused bullets to explain concepts, observations, and engineering decisions. SQL examples carry the detail.
 
 [Start Episode 01 · Data grain and identity](01-grain-and-identity/README.md)
 
