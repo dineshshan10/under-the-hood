@@ -26,13 +26,13 @@ Run the [one-time DuckDB setup](00-setup/README.md) to generate TPC-H, a synthet
 - **Explore** it with guided SQL. Run the queries and compare what comes back.
 - **Think** through a few open questions. For the late order, what would you rerun, and how would you check that the correction worked?
 
-[Start Episode 01 · Data grain and identity](02-grain-and-identity/README.md)
+[Start Episode 01 · Data grain and identity](01-grain-and-identity/README.md)
 
 ## Topics
 
 | # | Topic | Production question |
 | --- | --- | --- |
-| 01 | [Data grain and identity](02-grain-and-identity/README.md) | What does one row represent, and which fields uniquely identify it at that grain? |
+| 01 | [Data grain and identity](01-grain-and-identity/README.md) | What does one row represent, and which fields uniquely identify it at that grain? |
 | 02 | Partitioning | Should an order land in the partition for the day it was placed or the day it arrived? |
 | 03 | Incremental processing | How does each run pick up new and changed records without skipping any? |
 | 04 | Idempotency | If a run fails halfway through, how can a retry leave the same result as one successful run? |
