@@ -73,4 +73,4 @@ Run the same terminal command from the same directory to reopen the populated fi
 
 If the table list is empty, check the directory and filename before generating data again.
 
-[Next · Introduction](../01-introduction/README.md) · [DuckDB TPC-H extension](https://duckdb.org/docs/stable/core_extensions/tpch) · [TPC-H benchmark](https://www.tpc.org/tpch/)
+[Next · Data grain and identity](../02-grain-and-identity/README.md) · [DuckDB TPC-H extension](https://duckdb.org/docs/stable/core_extensions/tpch) · [TPC-H benchmark](https://www.tpc.org/tpch/)
