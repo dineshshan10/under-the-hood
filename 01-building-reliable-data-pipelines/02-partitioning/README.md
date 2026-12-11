@@ -4,6 +4,8 @@ In Episode 01, we defined what a row represents. Now decide how those rows shoul
 
 Start with the [shared TPC-H setup](../00-setup/README.md). Use scale factor `0.01` and reopen the same DuckDB database.
 
+![Partitioning diagram: choose the partition key, then the granularity](partitioning.png)
+
 ## Understand
 
 **Partitioning**
