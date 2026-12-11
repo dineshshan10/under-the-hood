@@ -35,7 +35,7 @@ Each episode uses short paragraphs and focused bullets to explain concepts, obse
 | # | Topic | Production question |
 | --- | --- | --- |
 | 01 | [Data grain and identity](01-grain-and-identity/README.md) | What does one row represent, and which fields uniquely identify it at that grain? |
-| 02 | Partitioning | Should an order land in the partition for the day it was placed or the day it arrived? |
+| 02 | [Partitioning](02-partitioning/README.md) | Should an order land in the partition for the day it was placed or the day it arrived? |
 | 03 | Incremental processing | How does each run pick up new and changed records without skipping any? |
 | 04 | Idempotency | If a run fails halfway through, how can a retry leave the same result as one successful run? |
 | 05 | Late-arriving data | How should a late order change a daily total that readers already use? |
